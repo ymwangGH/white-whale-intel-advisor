@@ -1,0 +1,54 @@
+{
+  "sources": [
+    {
+      "publisher": "UAE GCAA",
+      "tier": "T1",
+      "domain": "gcaa.gov.ae"
+    },
+    {
+      "publisher": "Etihad Airways",
+      "tier": "T1",
+      "domain": "etihad.com"
+    },
+    {
+      "publisher": "Emirates",
+      "tier": "T1",
+      "domain": "emirates.com"
+    },
+    {
+      "publisher": "DCT Abu Dhabi",
+      "tier": "T1",
+      "domain": "dct.gov.ae"
+    },
+    {
+      "publisher": "Visit Abu Dhabi",
+      "tier": "T2",
+      "domain": "visitabudhabi.ae"
+    },
+    {
+      "publisher": "Dubai DET",
+      "tier": "T1",
+      "domain": "dubaidet.gov.ae"
+    },
+    {
+      "publisher": "Chinese Embassy UAE",
+      "tier": "T1",
+      "domain": "ae.china-embassy.gov.cn"
+    },
+    {
+      "publisher": "PRC MFA",
+      "tier": "T1",
+      "domain": "mfa.gov.cn"
+    },
+    {
+      "publisher": "WAM News",
+      "tier": "T2",
+      "domain": "wam.ae"
+    },
+    {
+      "publisher": "Reuters",
+      "tier": "T2",
+      "domain": "reuters.com"
+    }
+  ]
+}

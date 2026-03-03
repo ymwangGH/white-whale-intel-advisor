@@ -1,0 +1,13 @@
+langchain>=0.2.0
+langchain-community>=0.2.0
+langchain-chroma>=0.1.0
+langchain-core>=0.2.0
+langchain-classic>=0.1.0
+langchain-openai>=0.1.0
+chromadb>=0.5.0
+dashscope>=1.20.0
+requests>=2.31.0
+tiktoken>=0.7.0
+mcp>=1.2.0
+google-news-trends-mcp>=0.2.6
+playwright>=1.58.0

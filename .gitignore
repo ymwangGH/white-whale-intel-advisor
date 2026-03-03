@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+.venv/
+venv/
+env/
+
+# IDE
+.idea/
+.vscode/
+.cursor/
+
+# Environment
+.env
+
+# Runtime outputs
+intel_advisor/resources/output/logs/*.log
+intel_advisor/resources/output/evidence/*.jsonl
+intel_advisor/resources/output/reports/*.md
+intel_advisor/resources/output/summary/*.md
+intel_advisor/resources/output/result/*
+!intel_advisor/resources/output/logs/.gitkeep
+!intel_advisor/resources/output/chroma/.gitkeep
+!intel_advisor/resources/output/summary/.gitkeep
+!intel_advisor/resources/output/evidence/.gitkeep
+!intel_advisor/resources/output/reports/.gitkeep
+!intel_advisor/resources/output/result/.gitkeep
+
+# Local data (recommended not to commit)
+intel_advisor/resources/data/raw/*
+intel_advisor/resources/data/processed/*
+!intel_advisor/resources/data/raw/.gitkeep
+!intel_advisor/resources/data/processed/.gitkeep
