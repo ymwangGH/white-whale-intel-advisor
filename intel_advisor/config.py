@@ -23,7 +23,7 @@ class AppConfig:
     LOG_DIR: Path = OUTPUT_DIR / "logs"
     OFFICIAL_SOURCE_CONFIG: Path = RESOURCES_DIR / "official_sources.json"
 
-    DASHSCOPE_API_KEY: str = os.getenv("DASHSCOPE_API_KEY", "").strip()
+    DASHSCOPE_API_KEY: str = os.getenv("DASHSCOPE_API_KEY", "")
     CSV_PATH: str = os.getenv("ADVISORY_CSV_PATH", str(PROCESSED_DATA_DIR / "records_2026-03-02.csv"))
     CHROMA_PERSIST_DIR: str = os.getenv("CHROMA_PERSIST_DIR", str(CHROMA_DIR))
     CHROMA_COLLECTION_NAME: str = os.getenv("CHROMA_COLLECTION_NAME", "advisory_clean_records")

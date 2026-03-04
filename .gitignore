@@ -34,3 +34,18 @@ intel_advisor/resources/data/raw/*
 intel_advisor/resources/data/processed/*
 !intel_advisor/resources/data/raw/.gitkeep
 !intel_advisor/resources/data/processed/.gitkeep
+
+# Legacy / historical run data
+intel_advisor/resources/data/legacy/*
+!intel_advisor/resources/data/legacy/.gitkeep
+
+# situation_monitor runtime outputs
+situation_monitor/output/logs/*
+situation_monitor/output/reports/*
+situation_monitor/output/snapshots/*
+situation_monitor/output/signals/*
+situation_monitor/output/legacy/
+!situation_monitor/output/logs/.gitkeep
+!situation_monitor/output/reports/.gitkeep
+!situation_monitor/output/snapshots/.gitkeep
+!situation_monitor/output/signals/.gitkeep

@@ -4,6 +4,7 @@ import json
 import os
 import re
 import sys
+from datetime import datetime, timezone
 from typing import Any, Dict, List
 
 from mcp import ClientSession, StdioServerParameters
@@ -12,6 +13,44 @@ from mcp.client.stdio import stdio_client
 
 def _safe_str(v: Any) -> str:
     return str(v or "").strip()
+
+
+def _parse_published_at(raw: Any) -> str:
+    """统一处理各种发布时间格式，返回 ISO-8601 字符串或空字符串。
+    - publish_date: ISO 字符串，如 '2026-03-02 14:30:00+00:00'
+    - time: Unix 时间戳（整数）或字符串
+    - pubDate / publishedAt: RSS/JSON 常见格式
+    """
+    if not raw:
+        return ""
+    if isinstance(raw, (int, float)):
+        try:
+            return datetime.fromtimestamp(raw, tz=timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        except Exception:
+            return ""
+    s = str(raw).strip()
+    if not s or s.lower() in ("none", "null", "未知"):
+        return ""
+    # 去掉 Python datetime str 里的微秒和时区表示，规整为 ISO 格式
+    for fmt in (
+        "%Y-%m-%dT%H:%M:%SZ",
+        "%Y-%m-%d %H:%M:%S%z",
+        "%Y-%m-%dT%H:%M:%S%z",
+        "%Y-%m-%d %H:%M:%S",
+        "%a, %d %b %Y %H:%M:%S %z",
+        "%a, %d %b %Y %H:%M:%S %Z",
+    ):
+        try:
+            dt = datetime.strptime(s[:25], fmt[:len(s[:25])]) if len(fmt) > len(s[:25]) else datetime.strptime(s[:len(fmt)], fmt)
+            if dt.tzinfo:
+                dt = dt.astimezone(timezone.utc)
+            return dt.strftime("%Y-%m-%dT%H:%M:%SZ")
+        except Exception:
+            continue
+    # 兜底：如果字符串里包含年份就直接返回（可读性优先）
+    if re.search(r"\d{4}", s):
+        return s[:32]
+    return ""
 
 
 def _extract_items_from_payload(payload: Any) -> List[Dict[str, str]]:
@@ -41,11 +80,12 @@ def _extract_items_from_payload(payload: Any) -> List[Dict[str, str]]:
             or it.get("description")
             or it.get("content")
         )
-        published_at = _safe_str(
-            it.get("published_at")
-            or it.get("publishedAt")
-            or it.get("pubDate")
-            or it.get("time")
+        published_at = (
+            _parse_published_at(it.get("publish_date"))      # ArticleOut (google_news_trends_mcp)
+            or _parse_published_at(it.get("time"))           # TrendingTermArticleOut (unix ts or str)
+            or _parse_published_at(it.get("published_at"))   # 通用
+            or _parse_published_at(it.get("publishedAt"))    # camelCase
+            or _parse_published_at(it.get("pubDate"))        # RSS
             or "未知"
         )
         if not url and not title:
@@ -142,8 +182,9 @@ def _build_tool_args(tool_schema: Dict[str, Any], query: str, limit: int) -> Dic
 
 
 def _get_server_params() -> StdioServerParameters:
-    """优先使用本地安装的 google_news_trends_mcp（与 playwright 版本一致），否则回退 uvx。"""
-    use_local = os.getenv("USE_LOCAL_MCP", "0").strip().lower() in ("1", "true", "yes")
+    """优先使用本地安装的 google_news_trends_mcp（快速、无 uvx 冷启动），否则回退 uvx。
+    设置环境变量 USE_LOCAL_MCP=0 可强制走 uvx 隔离环境。"""
+    use_local = os.getenv("USE_LOCAL_MCP", "1").strip().lower() not in ("0", "false", "no")
     if use_local:
         try:
             import google_news_trends_mcp  # noqa: F401
@@ -233,7 +274,7 @@ def main() -> None:
                 "title": _safe_str(it.get("title")),
                 "url": _safe_str(it.get("url")),
                 "snippet": _safe_str(it.get("snippet")),
-                "published_at": _safe_str(it.get("published_at") or "未知"),
+                "published_at": it.get("published_at") or "未知",
             }
         )
         if len(out) >= max(1, min(args.limit, 20)):

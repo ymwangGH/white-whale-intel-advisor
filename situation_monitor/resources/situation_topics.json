@@ -1,0 +1,116 @@
+{
+  "topics": [
+    {
+      "id": "trump_middle_east",
+      "label": "Trump ME Statements",
+      "description": "特朗普关于中东局势的公开表态，通过 Truth Social RSS 及 X 交叉采集",
+      "allowed_handles": ["realDonaldTrump", "POTUS", "WhiteHouse"],
+      "queries": {
+        "news": [
+          "Trump Iran deal nuclear statement latest 2026",
+          "Trump Israel Gaza ceasefire statement March 2026",
+          "Trump Middle East policy announcement 2026"
+        ],
+        "x_search": [
+          "Trump Iran deal ceasefire",
+          "Trump Israel statement latest",
+          "POTUS Middle East policy"
+        ]
+      }
+    },
+    {
+      "id": "iran_leadership",
+      "label": "Iran Leadership Statements",
+      "description": "伊朗领导层（佩泽什基安、阿拉格希）对局势的公开表态",
+      "allowed_handles": ["Iran_MFA", "Araghchi_MFA", "IRIRPres"],
+      "queries": {
+        "news": [
+          "Iran Foreign Minister Araghchi ceasefire diplomacy March 2026",
+          "Iran response US sanctions military threat 2026",
+          "Iran Supreme Leader speech Middle East war 2026"
+        ],
+        "x_search": [
+          "Khamenei Iran statement latest",
+          "Iran MFA Araghchi ceasefire",
+          "Iran nuclear deal response 2026"
+        ]
+      }
+    },
+    {
+      "id": "israel_military_diplomatic",
+      "label": "Israel Military & Diplomacy",
+      "description": "以色列军事行动报告与内塔尼亚胡等官员外交表态",
+      "allowed_handles": ["IsraeliPM", "IDF", "Israel_katz", "IsraelMFA"],
+      "queries": {
+        "news": [
+          "Israel IDF military operation Iran strike update 2026",
+          "Netanyahu ceasefire hostage deal statement March 2026",
+          "Israel Iran missile strike retaliation latest 2026",
+          "Israel Gaza Lebanon Hezbollah military update 2026"
+        ],
+        "x_search": [
+          "IDF military operation update latest",
+          "Netanyahu Iran ceasefire statement",
+          "Israel strike retaliation 2026"
+        ]
+      }
+    },
+    {
+      "id": "us_iran_nuclear_diplomacy",
+      "label": "US-Iran Nuclear & Sanctions",
+      "description": "美伊核谈判进程、制裁动态、密使渠道",
+      "allowed_handles": ["SecRubio", "StateDept", "POTUS", "Iran_MFA"],
+      "queries": {
+        "news": [
+          "US Iran nuclear negotiations back channel talks 2026",
+          "Iran nuclear deal JCPOA revival status March 2026",
+          "US sanctions Iran oil economy latest 2026",
+          "Iran uranium enrichment IAEA inspection update 2026"
+        ],
+        "x_search": [
+          "US Iran nuclear talks back channel",
+          "Iran JCPOA deal status 2026",
+          "US Iran sanctions latest"
+        ]
+      }
+    },
+    {
+      "id": "great_power_russia_china",
+      "label": "Great Power Dynamics",
+      "description": "中、俄、欧盟在中东局势中的姿态、表态与斡旋行动",
+      "allowed_handles": ["MFA_China", "SpokespersonCHN", "mfa_russia", "UN"],
+      "queries": {
+        "news": [
+          "China Wang Yi Middle East Iran Israel mediation 2026",
+          "Russia Lavrov Middle East ceasefire position 2026",
+          "EU diplomacy Iran ceasefire negotiations March 2026",
+          "China Russia UN Security Council Middle East vote 2026"
+        ],
+        "x_search": [
+          "China Wang Yi Iran Middle East",
+          "Russia Lavrov ceasefire proposal",
+          "UNSC Middle East resolution vote"
+        ]
+      }
+    },
+    {
+      "id": "un_ceasefire_multilateral",
+      "label": "UN & Multilateral Diplomacy",
+      "description": "联合国安理会、IAEA、国际调停进程",
+      "allowed_handles": ["UN", "antonioguterres", "IAEAorg", "UNSC_report"],
+      "queries": {
+        "news": [
+          "UN Security Council ceasefire resolution Middle East 2026",
+          "Guterres Iran ceasefire mediation statement 2026",
+          "IAEA Iran nuclear inspection report March 2026",
+          "UN humanitarian ceasefire Israel Iran Gaza 2026"
+        ],
+        "x_search": [
+          "UN Guterres ceasefire Middle East",
+          "IAEA Iran nuclear report 2026",
+          "UNSC ceasefire vote resolution"
+        ]
+      }
+    }
+  ]
+}
